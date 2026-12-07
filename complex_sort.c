@@ -6,11 +6,35 @@
 /*   By: msotnych <msotnych@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/18 17:38:38 by msotnych      #+#    #+#                 */
-/*   Updated: 2026/11/20 16:35:32 by msotnych      ########   odam.nl         */
+/*   Updated: 2026/11/30 15:46:13 by msotnych      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-// void	radix_sort(t_data *data)
-// {
-	
-// }
+#include "push_swap.h"
+
+void	radix_sort(t_data *data)
+{
+	int	amount;
+	int	passed;
+	int	i;
+
+	amount = data->a.size;
+	passed = 0;
+	if (amount == 0)
+		return ;
+	while ((amount - 1) >> passed)
+	{
+		i = 0;
+		while (i < amount)
+		{
+			if (data->a.top->index >> passed & 1)
+				ra(data);
+			else
+				pb(data);
+			i++;
+		}
+		while (data->b.size > 0)
+			pa(data);
+		passed++;
+	}
+}

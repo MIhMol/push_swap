@@ -6,7 +6,7 @@
 /*   By: msotnych <msotnych@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/03 14:36:02 by msotnych      #+#    #+#                 */
-/*   Updated: 2026/11/19 17:29:16 by msotnych      ########   odam.nl         */
+/*   Updated: 2026/12/01 15:04:15 by msotnych      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-# include <stdbool.h>
 # include "Libft/libft.h"
 # include "ft_printf/ft_printf.h"
 
@@ -37,7 +36,7 @@ typedef struct s_group
 
 typedef struct s_data
 {
-	
+	char	*hardnes;
 	t_group	a;
 	t_group	b;
 	double	disorder;
@@ -56,11 +55,16 @@ typedef struct s_data
 	int		bench;
 }	t_data;
 
-
+void	print_ops2(t_data *data);
+void	print_ops1(t_data *data);
+void	print_disorder(t_data *data);
+void	print_strategy(t_data *data);
+void	print_total_ops(t_data *data);
+void	print_bench(t_data *data);
 void	free_split(char **split);
+int		total_ops_counter(t_data *data);
 void	sort_four_five(t_data *data);
 void	sort_three(t_data *data);
-void	ss_sort(t_data *data);
 void	radix_sort(t_data *data);
 void	manager_of_strategy(t_data *data);
 void	sort_b(t_data *data);
@@ -68,7 +72,6 @@ void	bucket_sort(t_data *data);
 void	selection_sort(t_data *data);
 void	index_for_sorting(t_group *group);
 int		sorted(t_group *group);
-void	print_group(t_group *group);
 int		add_num(char *str, t_data *data);
 int		compere_flags(char *flag, t_data *data);
 int		check_duplicates(t_group *group);
@@ -78,6 +81,7 @@ t_node	*new_one(int data);
 void	free_group(t_group *group);
 void	add_bottom(t_group *group, t_node *node);
 void	free_both(t_group *a, t_group *b);
+void	print_ops_fd(char *ops);
 void	sa(t_data *data);
 void	sb(t_data *data);
 void	ss(t_data *data);

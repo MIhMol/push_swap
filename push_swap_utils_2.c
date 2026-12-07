@@ -6,7 +6,7 @@
 /*   By: msotnych <msotnych@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/10 14:59:12 by msotnych      #+#    #+#                 */
-/*   Updated: 2026/11/17 15:09:47 by msotnych      ########   odam.nl         */
+/*   Updated: 2026/11/30 15:43:46 by msotnych      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	sorted(t_group *group)
 {
 	t_node	*curr;
 
-	if (!group && !group->top)
+	if (!group || !group->top)
 		return (1);
 	curr = group->top;
 	while (curr != NULL && curr->next)
@@ -83,9 +83,9 @@ int	sorted(t_group *group)
 
 void	index_for_sorting(t_group *group)
 {
-	int index;
-	t_node *curr;
-	t_node *unindext;
+	int		index;
+	t_node	*curr;
+	t_node	*unindext;
 
 	if (!group)
 		return ;

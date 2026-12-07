@@ -6,7 +6,7 @@
 /*   By: msotnych <msotnych@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/03 14:36:15 by msotnych      #+#    #+#                 */
-/*   Updated: 2026/11/19 15:08:33 by msotnych      ########   odam.nl         */
+/*   Updated: 2026/11/26 17:51:00 by msotnych      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,21 +77,6 @@ int	compere_flags(char *flag, t_data *data)
 	return (1);
 }
 
-void	free_split(char **split)
-{
-	int	c;
-
-	if (!split)
-		return ;
-	c = 0;
-	while (split[c] != NULL)
-	{
-		free(split[c]);
-		c++;
-	}
-	free(split);
-}
-
 int	add_num(char *str, t_data *data)
 {
 	char	**split;
@@ -130,7 +115,7 @@ int	pars(int argc, char *argv[], t_data *data)
 		}
 		else if (add_num(argv[c], data) == 0)
 			return (0);
-		c++;	
+		c++;
 	}
 	if (check_duplicates(&data->a) == 1)
 		return (0);
